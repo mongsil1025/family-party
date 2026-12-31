@@ -64,9 +64,12 @@ button.tag:active{transform:translateY(6px);box-shadow:0 2px 0 var(--edge)}
 .roll{font:700 clamp(40px,7.5vw,92px)/1.2 var(--display);color:#a3230f}
 
 .chip.hit{background:var(--sun);border-color:#b98416;box-shadow:0 6px 0 #b98416}
-.ask{background:var(--panel);border-radius:18px;box-shadow:0 8px 0 var(--edge);padding:20px;min-height:clamp(190px,24vw,270px);display:grid;gap:8px;place-content:center;text-align:center;font-size:clamp(24px,2.8vw,34px);font-weight:700}
+.ask{background:var(--panel);border-radius:18px;box-shadow:0 8px 0 var(--edge);padding:20px;min-height:clamp(190px,22vw,250px);display:grid;gap:8px;place-content:center;text-align:center;font-size:clamp(24px,2.8vw,34px);font-weight:700}
 .ask.emoji h1{font-size:clamp(76px,11vw,140px);line-height:1.2} .ask.word h1{font-size:clamp(60px,11vw,136px)}
 .answer{color:var(--red);font:700 clamp(38px,5vw,62px)/1.2 var(--display)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+#clock{flex:none;min-width:3.2em;text-align:center;background:var(--panel);border:3px solid var(--red);border-radius:40px;padding:0 16px;font-size:clamp(28px,3.4vw,40px);font-variant-numeric:tabular-nums}
+#clock.hurry{background:var(--red);color:#fff}
 .cheer{text-align:center;color:var(--red);padding:10px 0}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
 .rank{list-style:none;margin:0;padding:10px 24px;background:var(--panel);border-radius:18px;box-shadow:0 8px 0 var(--edge);display:grid;gap:4px;font-size:clamp(24px,3vw,36px);font-weight:700}
@@ -129,6 +132,8 @@ nav button{flex:1 0 auto;min-height:50px;padding:6px 14px;font-size:20px;white-s
 <script>
 // ───── 퀴즈: [라운드, 문제, 정답, 힌트] 먼저 외친 사람이 1점 ─────
 const ROUNDS = ["이모지 보고 드라마·영화 맞히기", "네 글자 이어 말하기", "넌센스 퀴즈"];
+const HOW = ["이모지가 가리키는 제목을 먼저 외치세요", "앞 두 글자를 보고 뒤 두 글자를 외치세요", "엉뚱하게 생각해야 맞힐 수 있어요"];
+const SECONDS = [20, 7, 20];  // 라운드별 제한 시간
 const QUIZ = [
   [0, "🦑🎮", "오징어 게임", "무궁화 꽃이 피었습니다"],
   [0, "🚄🧟", "부산행", "서울역에서 출발해요"],
@@ -323,7 +328,7 @@ function selfTest() {                                               // 브라우
     for (let i = 0; i < 3; i++) ps.push({cards: assign(s, ps)});
     ok(new Set(ps.flatMap(p => p.cards.map(c => c.c))).size === 6, "캐릭터 중복");
   }
-  ok(QUIZ.length === 10 && QUIZ.every(q => ROUNDS[q[0]] && q[1] && q[2]), "퀴즈");
+  ok(ROUNDS.length === SECONDS.length && ROUNDS.length === HOW.length && QUIZ.length === 10 && QUIZ.every(q => ROUNDS[q[0]] && q[1] && q[2]), "퀴즈");
   ok(CHARS.length === 30 && CHARS.every(c => c.length === 6), "캐릭터 수");
   return "ok";
 }
@@ -359,8 +364,9 @@ function cardView(p, y) {
 }
 function quizView() {                                              // 정답은 공개한 뒤에만 화면에 넣는다
   const q = S.q, [round, ask, answer, hint] = QUIZ[q], open = S.open.includes(q), same = QUIZ.filter(x => x[0] === round);
+  if (!(S.began || []).includes(round)) return `<div class="ask"><p class="gold">${round + 1}라운드</p><h1>${ROUNDS[round]}</h1><p>${HOW[round]}</p></div>`;
   const text = round === 1 ? `${ask} <span class="gold">${open ? answer : "○○"}</span>` : ask;
-  return `<p class="gold">${round + 1}라운드 · ${ROUNDS[round]} (${same.indexOf(QUIZ[q]) + 1}/${same.length})</p>
+  return `<div class="top"><p class="gold">${round + 1}라운드 · ${ROUNDS[round]} (${same.indexOf(QUIZ[q]) + 1}/${same.length})</p>${isHost && !open ? `<b id="clock"></b>` : ""}</div>
     <div class="ask ${["emoji", "word", ""][round]}"><h1>${text}</h1>${hint && S.hint.includes(q) && !open ? `<p>힌트: ${hint}</p>` : ""}${open && round !== 1 ? `<p class="answer">${answer}</p>` : ""}</div>`;
 }
 function ranking() {
@@ -374,7 +380,7 @@ function group() {
 }
 
 // ───── 메인 화면 (아이패드) ─────
-const fresh = () => ({players: [], stage: "lobby", act1: [], act3: [], q: 0, open: [], hint: [], hits: {}});
+const fresh = () => ({players: [], stage: "lobby", act1: [], act3: [], q: 0, began: [], open: [], hint: [], hits: {}});
 const conns = new Set();
 let room;
 
@@ -395,8 +401,10 @@ function hostView() {
   }
   if (st === "quiz") {
     const q = S.q, open = S.open.includes(q), hits = S.hits[q] || [];
+    const mute = `<button data-do="mute">${muted ? "노래 켜기" : "노래 끄기"}</button>`;
+    if (!S.began.includes(QUIZ[q][0])) return `<div class="stack">${quizView()}<div class="row"><button class="main" data-do="begin">시작</button>${mute}</div></div>`;
     return `<div class="stack">${quizView()}
-      <div class="row">${QUIZ[q][3] && !open && !S.hint.includes(q) ? `<button data-do="hint">힌트</button>` : ""}${open ? "" : `<button class="main" data-do="open">정답 공개</button>`}</div>
+      <div class="row">${QUIZ[q][3] && !open && !S.hint.includes(q) ? `<button data-do="hint">힌트</button>` : ""}${open ? "" : `<button class="main" data-do="open">정답 공개</button><button data-do="again">시간 다시 재기</button>`}${mute}</div>
       <p class="mute">${QUIZ[q][0] === 1 ? "말이 되면 다른 답도 정답이에요. " : ""}먼저 맞힌 사람 이름을 누르면 1점이에요.</p>
       <div class="row">${S.players.map(p => `<button class="chip ${hits.includes(p.id) ? "hit" : ""}" data-do="hit" data-v="${p.id}">${esc(p.name)}</button>`).join("")}</div>
       <div class="row">${q ? `<button data-do="q" data-v="${q - 1}">이전 문제</button>` : ""}${q < QUIZ.length - 1 ? `<button data-do="q" data-v="${q + 1}">다음 문제</button>` : `<button data-do="stage" data-v="rank">시상하기</button>`}</div></div>`;
@@ -441,6 +449,9 @@ function fromGuest(m) {                                             // 폰에서
 const HOST = {
   stage(v) { S.stage = v; shownStage = null; if (v !== "lobby") say(""); clearInterval(rollTimer); rolling = null; },
   q(v) { S.q = +v; },
+  begin() { S.began = [...S.began, QUIZ[S.q][0]]; },
+  again() {},
+  mute() { muted = !muted; store.set("muted", muted); if (song) song.gain.value = muted ? 0 : 1; },
   open() { S.open = [...S.open, S.q]; },
   hint() { S.hint = [...S.hint, S.q]; },
   hit(v) { const h = S.hits[S.q] || []; S.hits[S.q] = h.includes(v) ? h.filter(x => x !== v) : [...h, v]; },
@@ -453,8 +464,8 @@ const HOST = {
 function startHost() {
   const saved = store.get("party");
   room = saved?.room || newId();
-  S = saved?.S?.open ? saved.S : {...fresh(), players: saved?.S?.players || []};
-  if (saved?.quiz !== JSON.stringify(QUIZ)) Object.assign(S, {q: 0, open: [], hint: [], hits: {}});  // 문제가 바뀌면 옛 진행 기록은 버린다
+  S = saved?.S?.open ? {...fresh(), ...saved.S} : {...fresh(), players: saved?.S?.players || []};
+  if (saved?.quiz !== JSON.stringify(QUIZ)) Object.assign(S, {q: 0, began: [], open: [], hint: [], hits: {}});  // 문제가 바뀌면 옛 진행 기록은 버린다
   let peer;
   const connect = () => {
     if (!window.Peer) return say("가족 폰을 연결할 수 없어요. 인터넷 연결을 확인하고 새로고침해 주세요.");
@@ -524,6 +535,66 @@ function startGuest() {
   }, 1500);
 }
 
+// ───── 퀴즈 타이머와 음악 (메인 화면에서만). 음악은 직접 지은 짧은 가락을 연주한다 ─────
+let muted = store.get("muted") === true, ac, song, clock = null;
+function sound() {                                                  // 아이패드는 누른 순간에만 소리를 켤 수 있다
+  const A = window.AudioContext || window.webkitAudioContext;
+  if (!A) return null;
+  ac ??= new A();
+  if (ac.state !== "running") ac.resume();
+  return ac;
+}
+function beep(freq, wait, len, type = "triangle", vol = .25, out) {
+  if (!sound()) return;
+  const t = ac.currentTime + wait, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len);
+  o.connect(g).connect(out || ac.destination); o.start(t); o.stop(t + len + .02);
+}
+const TUNE = [67,0,72,74,76,0,74,72, 69,0,72,69,67,0,64,0, 67,0,72,74,76,79,76,74, 72,0,74,69,72,0,0,0];
+const BASS = [48, 55, 53, 55, 48, 55, 53, 48];
+const hz = n => 440 * 2 ** ((n - 69) / 12);
+function stopClock() {
+  if (clock) clearInterval(clock.timer);
+  clock = null;
+  if (song) { song.gain.value = 0; song.disconnect(); song = null; }
+  showClock();
+}
+function showClock() {
+  const el = $("clock"); if (!el) return;
+  const left = clock ? Math.max(0, Math.ceil((clock.end - Date.now()) / 1000)) : SECONDS[QUIZ[S.q][0]];
+  el.textContent = left ? left + "초" : "땡!";
+  el.className = left <= 5 ? "hurry" : "";
+}
+function startClock() {
+  stopClock();
+  const round = QUIZ[S.q][0], step = round === 1 ? .17 : .22;        // 네 글자 라운드는 더 빠르게
+  const me = clock = {end: Date.now() + SECONDS[round] * 1000, last: null};
+  let i = 0, at = 0;
+  if (sound()) { song = ac.createGain(); song.gain.value = muted ? 0 : 1; song.connect(ac.destination); at = ac.currentTime + .1; }
+  me.timer = setInterval(() => {
+    const left = Math.max(0, Math.ceil((me.end - Date.now()) / 1000));
+    if (song && ac.state === "running" && left) {
+      if (at < ac.currentTime) at = ac.currentTime + .05;
+      for (; at < ac.currentTime + .35; at += step, i++) {
+        const n = TUNE[i % 32], wait = at - ac.currentTime;
+        if (n) beep(hz(n), wait, .22, "triangle", .2, song);
+        if (i % 4 === 0) beep(hz(BASS[(i >> 2) % 8]), wait, .3, "sine", .3, song);
+        if (i % 2) beep(1900, wait, .03, "square", .025, song);
+      }
+    }
+    if (left !== me.last && left <= 5 && left) beep(988, 0, .1, "square", .08);
+    me.last = left;
+    showClock();
+    if (!left) {
+      clearInterval(me.timer);
+      if (song) { song.disconnect(); song = null; }
+      beep(170, 0, .7, "sawtooth", .22);
+    }
+  }, 100);
+  showClock();
+}
+
 // ───── 폭죽: 단체 화면에 들어올 때 6초쯤 터진다 ─────
 function fireworks() {
   $("sky")?.remove();
@@ -565,6 +636,7 @@ let lastHtml = "";
 function render() {
   const html = isHost ? hostView() : guestView();
   if (html !== lastHtml) $("app").innerHTML = lastHtml = html;
+  if (isHost) showClock();
   if (S && S.stage !== shownStage) {
     shownStage = S.stage;
     shownStage === "final" ? fireworks() : $("sky")?.remove();
@@ -588,6 +660,10 @@ document.addEventListener("click", async e => {
   }
   HOST[act](v);
   commit();
+  const live = S.stage === "quiz" && S.began.includes(QUIZ[S.q][0]) && !S.open.includes(S.q);
+  if (["begin", "again", "q"].includes(act)) live ? startClock() : stopClock();
+  if (act === "stage" || act === "open") stopClock();
+  if (act === "open") [523, 659, 784, 1047].forEach((f, i) => beep(f, i * .13, .35, "triangle", .35));
   if (act === "stage" || act === "q") scrollTo(0, 0);
 });
 $("form").addEventListener("submit", e => {

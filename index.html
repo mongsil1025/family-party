@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>우리 가문 망년회</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@500;700&display=swap">
+<style>
+/* 맑은 날의 궁궐. 옥빛 하늘과 일월오봉도 앞에 밝은 나무 호패와 초상화가 선다 */
+:root{
+  --bg:#dff0ec; --panel:#fffdf6; --deep:#fffdf6; --line:#c9b48c; --fg:#2a1b14; --mute:#4c3d33;
+  --red:#b8321f; --rededge:#7d1f12; --gold:#a82a17; --sun:#f7c34a; --wood:#fff6df; --edge:#b98c46; --ink:#2a1b14; --brown:#7a4a14;
+  --display:"Gowun Batang","AppleMyungjo",serif; --body:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:500 22px/1.5 var(--body);word-break:keep-all;overflow-wrap:anywhere;display:flex;flex-direction:column}
+body::before{content:"";height:12px;flex:none;background:repeating-linear-gradient(90deg,#c93c28 0 28px,var(--sun) 28px 36px,#2f8a78 36px 64px,var(--sun) 64px 72px)}
+main{flex:1;width:100%;max-width:1280px;margin:0 auto;overflow-x:clip;padding:14px max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left))}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,64px)} h2{font-size:clamp(30px,3.8vw,46px)} h3{font-size:30px}
+.mute{color:var(--mute)} .gold{color:var(--gold);font-weight:700}
+.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)} .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+button,input{font:inherit;color:inherit}
+button{min-height:56px;padding:10px 22px;border:2px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700;cursor:pointer;box-shadow:0 6px 0 var(--line);transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+button.main{background:var(--red);border-color:var(--red);color:#fff;font-size:1.2em;box-shadow:0 7px 0 var(--rededge)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+button:disabled{cursor:default}
+.lobby{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;align-items:start}
+.lobby p{font-size:clamp(22px,2.5vw,30px)}
+.qr{background:#fff;border-radius:14px;padding:10px;display:grid;box-shadow:0 8px 0 var(--edge)}
+.qr svg{width:100%;height:auto;display:block}
+
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}
+.tag{background:linear-gradient(#fff3d3,var(--wood));color:var(--ink);border:0;border-radius:14px 14px 6px 6px;padding:26px 8px 12px;text-align:center;position:relative;min-width:0;display:grid;gap:2px;align-content:start;box-shadow:0 8px 0 var(--edge),0 14px 18px #5a3c1430}
+button.tag:active{transform:translateY(6px);box-shadow:0 2px 0 var(--edge)}
+.tag::before{content:"";position:absolute;top:9px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#6b4a22}
+.tag b{font:700 28px/1.25 var(--display)} .tag span{font-size:18px;font-weight:700;line-height:1.35}
+.tag.off{background:linear-gradient(#edd6a4,#e0c284)} .tag.on{outline:5px solid var(--red)}
+.tag .x{position:absolute;top:0;right:0;min-height:44px;padding:4px 12px;background:none;border:0;box-shadow:none}
+
+.scene{perspective:1500px;padding:6px 14px 18px}
+.slab{position:relative;transform-style:preserve-3d;filter:none}
+.slab>i{position:absolute;inset:0;border-radius:22px;background:var(--edge)}
+.slab>i:last-of-type{background:#a87a38;box-shadow:0 0 40px 8px #5a3c1440}
+.card{position:relative;transform-style:preserve-3d;background:linear-gradient(115deg,#fffdf6,var(--wood) 65%,#f8e6bb);color:var(--ink);border-radius:22px;padding:clamp(20px,2.4vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;box-shadow:inset 0 0 0 5px #b98c46,inset 0 0 0 9px #fff3d3}
+.face{width:clamp(200px,24vw,290px);transform:translateZ(22px);margin-left:14px}
+.art{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 5px var(--panel),0 0 0 9px var(--red),0 16px 24px #5a3c1450}
+.tag .art{border-radius:8px;box-shadow:none;margin-bottom:4px}
+.parade{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:760px;margin-top:10px}
+.bare{display:block;width:100%;height:auto}
+.eyes{transform-box:fill-box;transform-origin:center}
+.card h2{color:#a3230f;font-size:clamp(36px,5.6vw,68px);line-height:1.15}
+.card dl{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;font-size:clamp(20px,2.35vw,28px);line-height:1.4}
+.card dt{color:var(--brown);font-weight:700;white-space:nowrap} .card dd{margin:0;font-weight:700}
+.who{font-size:clamp(20px,2.3vw,28px);font-weight:700}
+.gauges{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:10px;font-size:clamp(20px,2.2vw,26px);font-weight:700}
+.gauges b{color:#b8321f;letter-spacing:1px}
+.card.wait{min-height:clamp(260px,34vw,400px);grid-template-columns:minmax(0,1fr);text-align:center}
+.roll{font:700 clamp(40px,7.5vw,92px)/1.2 var(--display);color:#a3230f}
+
+.chip.hit{background:var(--sun);border-color:#b98416;box-shadow:0 6px 0 #b98416}
+.ask{background:var(--panel);border-radius:18px;box-shadow:0 8px 0 var(--edge);padding:20px;min-height:clamp(190px,24vw,270px);display:grid;gap:8px;place-content:center;text-align:center;font-size:clamp(24px,2.8vw,34px);font-weight:700}
+.ask.emoji h1{font-size:clamp(76px,11vw,140px);line-height:1.2} .ask.word h1{font-size:clamp(60px,11vw,136px)}
+.answer{color:var(--red);font:700 clamp(38px,5vw,62px)/1.2 var(--display)}
+.cheer{text-align:center;color:var(--red);padding:10px 0}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+.rank{list-style:none;margin:0;padding:10px 24px;background:var(--panel);border-radius:18px;box-shadow:0 8px 0 var(--edge);display:grid;gap:4px;font-size:clamp(24px,3vw,36px);font-weight:700}
+.rank li{display:grid;grid-template-columns:3em minmax(0,1fr) auto;border-bottom:2px solid var(--line);padding:4px 0}
+form{display:grid;gap:18px;max-width:520px}
+.birth{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+label{display:grid;gap:4px;font-weight:700} label.inline{display:flex;gap:8px;align-items:center;min-height:48px}
+input:not([type=radio]){width:100%;min-height:62px;padding:8px 14px;font-size:26px;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:12px}
+input::placeholder{color:#75695a}
+input[type=radio]{width:28px;height:28px;margin:0;accent-color:var(--red)}
+nav{position:sticky;bottom:0;z-index:5;background:var(--deep);padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;border-top:3px solid var(--line)}
+nav button{flex:1 0 auto;min-height:50px;padding:6px 14px;font-size:20px;white-space:nowrap;border-color:transparent;background:none;box-shadow:none} nav .on{background:var(--red);color:#fff}
+#hill{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#msg{color:var(--gold)} #msg:empty{display:none}
+@media(min-width:900px){.tags.one{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  .lobby,.card{grid-template-columns:minmax(0,1fr)}
+  .scene{padding-inline:4px} .parade{grid-template-columns:repeat(3,minmax(0,1fr))} .parade svg:nth-child(n+4){display:none} .face{justify-self:center;margin-left:0} .card h2,.who{text-align:center} .gauges{justify-content:center}
+}
+@media(prefers-reduced-motion:no-preference){
+  .eyes{animation:blink 4.5s infinite}
+  @keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+  .slab.spin{animation:spin .75s linear infinite}
+  .slab.land{animation:land 1.3s cubic-bezier(.15,.8,.25,1) both,sway 7s ease-in-out 1.3s infinite}
+  @keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+  @keyframes land{from{transform:translateZ(-500px) rotateY(-540deg)}to{transform:rotateY(0)}}
+  @keyframes sway{0%,100%{transform:rotateY(0)}25%{transform:rotateY(5deg) rotateX(2deg)}75%{transform:rotateY(-5deg) rotateX(-1deg)}}
+}
+</style>
+</head>
+<body>
+<svg id="hill" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="960" cy="92" r="40" fill="#ee6a52"/><circle cx="850" cy="84" r="34" fill="#fffef8"/><g stroke="#8bbfa9" stroke-width="3"><path d="M-40 800L110 520Q150 460 200 530L340 800Z" fill="#bfe0cf"/><path d="M860 800L1010 530Q1050 460 1100 520L1250 800Z" fill="#bfe0cf"/><path d="M180 800L330 470Q375 400 425 480L580 800Z" fill="#aed8c5"/><path d="M620 800L775 480Q825 400 870 470L1020 800Z" fill="#aed8c5"/><path d="M380 800L550 420Q600 340 650 420L820 800Z" fill="#9dcfba"/></g><path d="M0 720q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0V800H0Z" fill="#a8d3e2" stroke="#fff" stroke-width="4"/><path d="M-25 758q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0q25-34 50 0V800H-25Z" fill="#8fc3d8" stroke="#fff" stroke-width="4"/><path d="M1210 40Q1120 60 1070 118M1140 66Q1110 40 1060 48M1105 88Q1090 130 1100 165" fill="none" stroke="#7a5234" stroke-width="9" stroke-linecap="round"/><circle cx="1070" cy="104.4" r="10.5" fill="#f7a8b4"/><circle cx="1082.92" cy="113.75" r="10.5" fill="#f7a8b4"/><circle cx="1077.99" cy="129.05" r="10.5" fill="#f7a8b4"/><circle cx="1062.01" cy="129.05" r="10.5" fill="#f7a8b4"/><circle cx="1057.08" cy="113.75" r="10.5" fill="#f7a8b4"/><circle cx="1070" cy="118" r="5.4" fill="#d8473a"/><circle cx="1060" cy="36.0" r="9.3" fill="#f7a8b4"/><circle cx="1071.4" cy="44.25" r="9.3" fill="#f7a8b4"/><circle cx="1067.05" cy="57.75" r="9.3" fill="#f7a8b4"/><circle cx="1052.95" cy="57.75" r="9.3" fill="#f7a8b4"/><circle cx="1048.6" cy="44.25" r="9.3" fill="#f7a8b4"/><circle cx="1060" cy="48" r="4.8" fill="#d8473a"/><circle cx="1100" cy="153.8" r="8.7" fill="#f7a8b4"/><circle cx="1110.64" cy="161.5" r="8.7" fill="#f7a8b4"/><circle cx="1106.58" cy="174.1" r="8.7" fill="#f7a8b4"/><circle cx="1093.42" cy="174.1" r="8.7" fill="#f7a8b4"/><circle cx="1089.36" cy="161.5" r="8.7" fill="#f7a8b4"/><circle cx="1100" cy="165" r="4.5" fill="#d8473a"/><circle cx="1142" cy="47.6" r="11.2" fill="#f7a8b4"/><circle cx="1155.68" cy="57.5" r="11.2" fill="#f7a8b4"/><circle cx="1150.46" cy="73.7" r="11.2" fill="#f7a8b4"/><circle cx="1133.54" cy="73.7" r="11.2" fill="#f7a8b4"/><circle cx="1128.32" cy="57.5" r="11.2" fill="#f7a8b4"/><circle cx="1142" cy="62" r="5.8" fill="#d8473a"/><circle cx="1180" cy="32.8" r="8.7" fill="#f7a8b4"/><circle cx="1190.64" cy="40.5" r="8.7" fill="#f7a8b4"/><circle cx="1186.58" cy="53.1" r="8.7" fill="#f7a8b4"/><circle cx="1173.42" cy="53.1" r="8.7" fill="#f7a8b4"/><circle cx="1169.36" cy="40.5" r="8.7" fill="#f7a8b4"/><circle cx="1180" cy="44" r="4.5" fill="#d8473a"/><circle cx="1108" cy="86.4" r="7.4" fill="#f7a8b4"/><circle cx="1117.12" cy="93.0" r="7.4" fill="#f7a8b4"/><circle cx="1113.64" cy="103.8" r="7.4" fill="#f7a8b4"/><circle cx="1102.36" cy="103.8" r="7.4" fill="#f7a8b4"/><circle cx="1098.88" cy="93.0" r="7.4" fill="#f7a8b4"/><circle cx="1108" cy="96" r="3.8" fill="#d8473a"/></svg>
+<main>
+  <div id="app"></div>
+  <form id="form" hidden style="margin-top:24px">
+    <h3>이름과 생일을 넣어 주세요</h3>
+    <label>이름 또는 호칭<input id="name" maxlength="10" required autocomplete="off"></label>
+    <div class="row">
+      <label class="inline"><input type="radio" name="sex" value="f" required>여자</label>
+      <label class="inline"><input type="radio" name="sex" value="m">남자</label>
+    </div>
+    <div class="birth">
+      <label>태어난 해<input id="y" inputmode="numeric" maxlength="4" placeholder="1960" required autocomplete="off"></label>
+      <label>월<input id="m" inputmode="numeric" maxlength="2" required autocomplete="off"></label>
+      <label>일<input id="d" inputmode="numeric" maxlength="2" required autocomplete="off"></label>
+    </div>
+    <div class="row">
+      <label class="inline"><input type="radio" name="cal" value="solar" checked>양력</label>
+      <label class="inline"><input type="radio" name="cal" value="lunar">음력</label>
+      <label class="inline"><input type="radio" name="cal" value="leap">음력 윤달</label>
+    </div>
+    <button class="main">입장하기</button>
+  </form>
+  <p id="msg" role="status"></p>
+</main>
+<nav id="nav" hidden></nav>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+// ───── 퀴즈: [라운드, 문제, 정답, 힌트] 먼저 외친 사람이 1점 ─────
+const ROUNDS = ["이모지 보고 드라마·영화 맞히기", "네 글자 이어 말하기", "넌센스 퀴즈"];
+const QUIZ = [
+  [0, "🦑🎮", "오징어 게임", "무궁화 꽃이 피었습니다"],
+  [0, "🚄🧟", "부산행", "서울역에서 출발해요"],
+  [0, "👩‍🍳🍲👑", "대장금", "수라간 이야기예요"],
+  [1, "삼각", "김밥"],
+  [1, "허수", "아비"],
+  [1, "파인", "애플"],
+  [1, "하모", "니카"],
+  [1, "고슴", "도치"],
+  [2, "세상에서 가장 뜨거운 과일은?", "천도복숭아"],
+  [2, "자동차를 톡 치면?", "카톡"],
+];
+
+// ───── 십성별 한 해: [2026, 2027, 재물, 인연, 활력] ─────
+const GODS = [
+  ["내 방식대로 뚝심 있게 걸어온 해", "내 편이 늘고, 하고 싶던 일을 시작하는 해", 3, 5, 5],
+  ["주변 사람에게 아낌없이 베푼 해", "함께하면 두 배로 풀리는 해", 4, 5, 4],
+  ["먹는 즐거움과 여유를 챙긴 해", "먹을 복과 웃을 일이 굴러오는 해", 4, 4, 5],
+  ["말솜씨와 재주가 빛난 해", "숨은 재능이 드디어 인정받는 해", 4, 4, 5],
+  ["크게 움직이고 크게 벌인 해", "뜻밖의 큰 재물이 찾아오는 해", 5, 4, 4],
+  ["차곡차곡 야무지게 쌓은 해", "쌓아둔 것이 목돈으로 돌아오는 해", 5, 3, 4],
+  ["어려운 일도 척척 해결한 해", "고생 끝, 이름을 떨치는 해", 4, 4, 4],
+  ["모두가 믿고 맡긴 든든한 해", "좋은 소식과 높은 자리가 오는 해", 4, 5, 4],
+  ["남다른 직감이 빛난 해", "번뜩이는 생각이 복이 되는 해", 4, 3, 5],
+  ["곁의 사람들을 살뜰히 챙긴 해", "베푼 정이 귀인으로 돌아오는 해", 4, 5, 4],
+];
+
+// ───── 십성마다 3명: [그림 설정(옷 옷색 깃색 모자 소품 표정), 이름, 특기, 업적, 숨은 약점, 2027 미션] ─────
+const CHARS = [
+  ["j #2f5d8c #1d3553 band sword stern","조선 최고 검객","검을 뽑기도 전에 이김","한번 정한 일은 끝까지 해냄","병뚜껑 앞에서는 가끔 짐","1월 안에 새로운 운동 하나 해보기"],
+  ["k #2f5d8c #e9c65a ikseon books smile|k #e58aa0 #f0c14b jokduri flower wink","세자|공주","모두의 사랑을 독차지","어딜 가나 분위기의 중심이 됨","메뉴는 혼자 못 정함","가족 나들이 장소 직접 정하기"],
+  ["j #3f8f7c #f0d9a0 gat horse smile","말타기 고수","어디든 제일 먼저 도착","바쁜 한 해를 거침없이 달림","내비게이션과 자주 다툼","안 가본 동네로 드라이브 가기"],
+  ["j #4b4a63 #b8321f gat bundle wink","홍길동","맛있는 건 꼭 나눠줌","주변 사람 지갑을 여러 번 지켜줌","정작 자기 몫은 까먹음","고마운 사람에게 밥 한 끼 사기"],
+  ["j #f3ead6 #c23b2a band bull grin","씨름 천하장사","힘도 인심도 장사","무거운 짐을 도맡아 듦","귀여운 것에 바로 넘어감","온 가족 팔씨름 대회 열기"],
+  ["j #5a8f4e #e9c65a jeonrip bow stern","활쏘기 명수","노린 것은 놓치지 않음","원하던 것을 결국 손에 넣음","쇼핑할 때도 백발백중","올해 꼭 갖고 싶은 것 하나 이루기"],
+  ["j #f7f1e3 #c23b2a chef bowl smile","임금님 요리사","간을 안 봐도 딱 맞음","온 식구 입맛을 책임짐","남이 해준 밥을 제일 좋아함","귀인과 국밥 한 그릇 먹기"],
+  ["j #d98236 #7a3f1d chef gourd grin","소문난 주막 주인","한번 오면 단골이 됨","모두를 배불리 먹여 보냄","“조금만 더 먹어”를 못 참음","새로운 맛집 세 곳 찾아내기"],
+  ["j #8fc4d6 #2f5d8c gat fan calm","팔도 여행가","경치 좋은 곳을 귀신같이 앎","바쁜 중에도 즐길 줄 앎","짐은 늘 너무 많이 쌈","꽃 피는 봄에 여행 떠나기"],
+  ["j #c95a7b #5b2a4c yugeon book grin","인기 이야기꾼","말만 하면 사람이 모임","가족 모임의 웃음을 책임짐","“짧게 말할게” 하고 한 시간","재밌는 이야기 하나 새로 준비하기"],
+  ["j #7a62a8 #f0c14b yugeon brush wink","천재 화가","보는 눈이 남다름","평범한 하루도 멋지게 만듦","마음에 안 들면 처음부터 다시","가족사진 골라 벽에 걸기"],
+  ["j #d6483a #f0c14b jeonrip drum grin","궁중 음악가","흥으로 분위기를 바꿈","가라앉은 자리도 살려냄","마이크를 잡으면 안 놓음","노래방에서 신곡 한 곡 부르기"],
+  ["j #2f7a5f #f0c14b gat coins wink","한양 최고 부자","흥정의 신","돈의 흐름을 읽어냄","사은품에 약함","1월 안에 복권 한 장 사보기"],
+  ["j #c4702f #2f5d8c gat map smile","세계를 누비는 상인","처음 본 사람과도 거래 성사","새로운 일에 과감히 도전함","기념품을 너무 많이 삼","멀리 있는 친구에게 먼저 연락하기"],
+  ["j #b9a06a #6b4517 paeraengi pack grin","만물상 주인","없는 물건이 없음","필요한 순간마다 척척 꺼내줌","가방이 늘 무거움","안 쓰는 물건 팔아 맛있는 것 사 먹기"],
+  ["o #2f5d8c #e9c65a samo abacus smile","나라 곳간 책임자","숫자가 틀리는 법이 없음","새는 돈을 꼼꼼히 막음","할인 앞에서는 계산이 흐려짐","작은 비상금 통장 만들기"],
+  ["j #6f9a48 #f3ead6 gat rice calm","만석꾼 땅부자","심으면 반드시 거둠","성실하게 한 해 농사를 완성함","아까워서 못 버림","화분 하나 키워보기"],
+  ["j #e07a94 #7a2f55 gat silk smile","종로 비단 가게 주인","좋은 물건을 한눈에 알아봄","알뜰하게 살림을 불림","“딱 하나만 보고 가자”","나를 위한 좋은 옷 한 벌 사기"],
+  ["j #5b6b78 #20303c gat mapae stern","암행어사","조용히 있다가 결정적 한마디","남몰래 큰일을 해결함","마패를 어디 뒀는지 자주 잊음","미뤄둔 일 하나 출두해서 끝내기"],
+  ["a #8f2f28 #e0a63c helm spear stern","왕의 호위무사","말없이 든든함","소중한 사람들을 지켜냄","칭찬을 들으면 어쩔 줄 모름","하루는 푹 쉬면서 호위받기"],
+  ["a #2c4a78 #c23b2a jeonrip club grin","포도대장","거짓말을 단번에 알아챔","온갖 사건 사고를 해결함","냉장고 간식 도둑은 본인","새해 첫 주에 많이 걷기"],
+  ["k #c22f22 #f0c14b ikseon tablet smile|k #a3246b #f0c14b crown flower smile","왕|왕비","한마디면 모두 모임","중요한 순간마다 중심을 잡음","집에서는 리모컨만 다스림","가족 회의 열고 여행지 정하기"],
+  ["o #3b3f8f #e9c65a samo scale stern","공정한 재판관","옳고 그름이 분명함","약속을 끝까지 지킴","과자 앞에서는 원칙이 무너짐","나에게 작은 상 하나 내리기"],
+  ["o #2f7a5f #e9c65a samo fan smile","인기 만점 사또","누구에게나 공평함","주변을 평안하게 다스림","“이리 오너라” 하고 본인이 감","이웃이나 친구를 집에 초대하기"],
+  ["o #394a86 #cfd8ee samo orb wink","별 보는 천문학자","앞일을 귀신같이 맞힘","“내 그럴 줄 알았다”가 여러 번 적중","오늘 비 오는 건 못 맞힘","새해 첫 해돋이 보고 소원 빌기"],
+  ["j #e8e6dc #6c8f86 satgat staff calm","계룡산 도사","생각의 차원이 다름","엉뚱한 방법으로 문제를 해결함","가끔 말없이 사라짐, 대개 낮잠","궁금했던 것 하나 배워보기"],
+  ["j #8d5a86 #f0d9a0 yugeon key wink","왕실 도서관장","모르는 게 없음","모두가 잊은 걸 기억해냄","비밀번호는 기억 못 함","좋은 책이나 드라마 한 편 추천하기"],
+  ["o #4f9a8a #f3ead6 samo herb smile","임금님 주치의","얼굴만 봐도 상태를 앎","주변 사람의 기운을 북돋움","남은 챙기고 본인 영양제는 깜빡","나를 위한 보양식 챙겨 먹기"],
+  ["j #f3ead6 #22252e jeongja brush calm","조선 최고 학자","한마디에 배울 점이 있음","깊은 지혜로 길을 알려줌","맞춤법을 보면 못 지나침","가족에게 손편지 한 장 쓰기"],
+  ["j #5d86b8 #f3ead6 jeongja books smile","왕세자의 선생님","칭찬으로 사람을 키움","곁의 사람을 한 뼘 자라게 함","설명하다가 본인이 감동함","오늘 여기 한 사람을 크게 칭찬하기"],
+];
+const pick = (t, sex) => t.split("|")[sex === "f" ? 1 : 0] ?? t;  // "왕|왕비"처럼 성별로 나뉜 값
+const nameOf = (c, sex) => pick(CHARS[c][1], sex);
+const YEARS = {act1: 0, act3: 1};
+const STAGES = [["lobby","입장"],["act1","2026 캐릭터"],["quiz","퀴즈"],["rank","시상"],["act3","2027 운세"],["final","단체 화면"]];
+
+// ───── 인물 그림: 옷, 얼굴, 머리, 모자, 소품을 겹쳐 그린다 ─────
+const P = (d, fill = "none", x = "") => `<path d="${d}" fill="${fill}" ${x}/>`;
+const C = (x, y, q, fill) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${fill}"/>`;
+const E = (x, y, a, b, fill, more = "") => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${fill}" ${more}/>`;
+const R = (x, y, w, h, fill, q = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${fill}"/>`;
+const INK = "#33231b", BLK = "#2a2529", GOLD = "#f0b93a", PAPER = "#fff8e6", WOOD = "#9a6231", STRAW = "#e6c274", HAIR = "#2b2224", SKIN = "#f9d8ba";
+const HATS = {
+  ikseon: () => P("M84 66q-16-24-6-42 16 6 22 32zM156 66q16-24 6-42-16 6-22 32z", BLK) + P("M74 110q-5-36 18-42 2-31 28-33 26 2 28 33 23 6 18 42-46-18-92 0z", BLK) + P("M92 70q28-11 56 0M76 100q44-16 88 0", "none", `stroke="${GOLD}"`),
+  crown: () => P("M68 116q-22-68 52-72 74 4 52 72-14-36-52-38-38 2-52 38z", HAIR) + P("M76 72q14 4 14 18M98 54q8 8 4 26M142 54q-8 8-4 26M164 72q-14 4-14 18", "none", `stroke="#7a5f55"`) + P("M120 30l9 15 17-5-8 20h-36l-8-20 17 5z", GOLD) + C(120, 52, 5, "#d13a2a") + C(84, 62, 8, GOLD) + C(156, 62, 8, GOLD) + C(84, 62, 3, "#2f8a78") + C(156, 62, 3, "#2f8a78"),
+  jokduri: () => P("M92 84q-3-34 28-36 31 2 28 36-28-11-56 0z", BLK) + P("M94 76q26-10 52 0", "none", `stroke="${GOLD}" stroke-width="5"`) + C(120, 48, 7, "#d13a2a") + C(105, 62, 5, "#7fd0c0") + C(120, 64, 5, GOLD) + C(135, 62, 5, "#7fd0c0"),
+  gat: () => P("M79 108q-3 82 41 92 44-10 41-92", "none", `stroke="#c9762b" stroke-width="5" stroke-dasharray="1 9"`) + E(120, 97, 94, 15, BLK) + P("M87 95l6-55q27-9 54 0l6 55q-33 10-66 0z", BLK) + P("M89 84q31 9 62 0", "none", `stroke="#6b5f63"`),
+  samo: () => E(38, 92, 33, 10, BLK) + E(202, 92, 33, 10, BLK) + P("M74 110q-5-36 18-42 2-31 28-33 26 2 28 33 23 6 18 42-46-18-92 0z", BLK) + P("M92 70q28-11 56 0", "none", `stroke="#6b5f63"`),
+  jeongja: () => P("M80 108l-10-46 22 13 8-40 20 20 20-20 8 40 22-13-10 46q-40-15-80 0z", BLK) + P("M84 88q36-13 72 0", "none", `stroke="#6b5f63"`),
+  jeonrip: () => P("M80 108q0 80 40 92 40-12 40-92", "none", `stroke="${GOLD}" stroke-width="4"`) + P("M122 48q46-16 60 28-18-10-34-6z", "#d13a2a") + E(120, 98, 86, 15, BLK) + P("M84 95q2-50 36-50t36 50q-36 11-72 0z", BLK) + C(120, 45, 6, GOLD) + P("M85 86q35 10 70 0", "none", `stroke="${GOLD}" stroke-width="5"`),
+  satgat: () => P("M120 26L216 108Q120 132 24 108Z", STRAW) + P("M120 26L70 116M120 26L104 120M120 26L138 120M120 26L172 116M66 73q54 17 108 0", "none", `stroke="#a87f35" stroke-width="2"`),
+  paeraengi: () => E(120, 98, 82, 14, STRAW) + P("M86 95q2-46 34-46t34 46q-34 10-68 0z", STRAW) + P("M88 84q32 9 64 0", "none", `stroke="#a87f35"`) + C(78, 84, 13, "#fff") + C(162, 84, 13, "#fff"),
+  band: () => P("M76 118q44-22 88 0", "none", `stroke="${INK}" stroke-width="17"`) + P("M76 118q44-22 88 0", "none", `stroke="#d13a2a" stroke-width="12"`) + P("M164 114l24-10-3 15 8 13-26-6z", "#d13a2a"),
+  chef: () => P("M74 114q-10-62 46-64 56 2 46 64-46-20-92 0z", "#fff") + P("M75 100q45-18 90 0", "none", `stroke="#c23b2a" stroke-width="6"`) + P("M96 60q-6 14-4 26M144 60q6 14 4 26", "none", `stroke="#cbbfa8" stroke-width="2"`),
+  yugeon: () => P("M76 112l12-62q32-8 64 0l12 62q-44-20-88 0z", BLK) + P("M88 52q32 16 64 0M120 60v38", "none", `stroke="#6b5f63"`),
+  helm: () => P("M120 42V16", "none", `stroke-width="6"`) + P("M120 14q26-4 30 18-16-6-30 4z", "#d13a2a") + P("M70 170q-6-40 2-62l16 4q-6 30-4 58zM170 170q6-40-2-62l-16 4q6 30 4 58z", "#8f2f28") + P("M70 116q0-66 50-74 50 8 50 74-50-20-100 0z", "#9fb0b8") + P("M71 108q49-20 98 0", "none", `stroke="${GOLD}" stroke-width="8"`) + P("M120 58l11 17-11 19-11-19z", GOLD),
+};
+const coin = (x, y) => C(x, y, 17, GOLD) + R(x - 5, y - 5, 10, 10, PAPER, 0);
+const han = (t, x, y, z, c = INK) => `<text x="${x}" y="${y}" font-size="${z}" font-family="serif" font-weight="700" text-anchor="middle" fill="${c}" stroke="none">${t}</text>`;
+const PROPS = {
+  flower: () => P("M191 268v-50", "none", `stroke="#4f8a3f" stroke-width="7"`) + P("M191 238q-24-2-26-20 20-2 26 20zM191 244q22-4 24-20-20 0-24 20z", "#7fb35a") + [[191, 168], [212, 183], [204, 207], [178, 207], [170, 183]].map(([x, y]) => C(x, y, 15, "#f58aa5")).join("") + C(191, 190, 11, GOLD),
+  sword: () => P("M183 252V122l7-15 7 15v130z", "#e3ebee") + P("M190 118v110", "none", `stroke="#9fb0b8" stroke-width="2"`) + R(173, 226, 34, 8, GOLD) + R(184, 234, 12, 34, "#7a2f28"),
+  flag: () => R(184, 108, 7, 180, WOOD) + P("M191 114l45 10-10 17 10 19-45 8z", "#d13a2a") + han("山", 209, 151, 25, PAPER),
+  horse: () => P("M168 290q-6-58 14-82l-2-28 15 13 9-13 5 18q23 16 25 52-1 13-15 11l-13-9q-3 16 7 38z", "#a5683a") + P("M182 207q-17 24-15 83", "none", `stroke="#4a2c1a" stroke-width="9"`) + C(208, 217, 3, INK) + P("M196 238l34 6", "none", `stroke="${GOLD}" stroke-width="4"`),
+  bundle: () => P("M166 240q0-30 30-30t32 30-32 30-30-30z", "#d13a2a") + P("M196 212l-20-15 17-1 3-9 5 9 17 1z", "#d13a2a") + P("M178 232q18 14 36 0", "none", `stroke="#8a1f14"`),
+  bull: () => P("M174 210q-20-4-14-27 5 14 19 17M218 210q20-4 14-27-5 14-19 17", PAPER) + P("M172 206q24-13 48 0l-7 36q-17 17-34 0z", GOLD) + C(186, 218, 3, INK) + C(206, 218, 3, INK) + E(196, 238, 12, 8, "#ffe19a") + R(178, 254, 36, 14, WOOD),
+  bow: () => P("M192 118q52 74 0 150", "none", `stroke="${INK}" stroke-width="11"`) + P("M192 118q52 74 0 150", "none", `stroke="${WOOD}" stroke-width="6"`) + P("M192 118v150", "none", `stroke-width="2"`) + P("M152 194h76", "none", `stroke-width="4"`) + P("M238 194l-14-8v16z", "#9fb0b8"),
+  bowl: () => P("M180 208q-7-12 0-22t0-22M197 208q-7-12 0-22t0-22M214 208q-7-12 0-22t0-22", "none", `stroke="#fff" stroke-width="5"`) + P("M160 222h74q-3 40-37 40t-37-40z", GOLD) + E(197, 222, 37, 9, "#c9552b") + C(188, 220, 4, "#fff") + C(206, 223, 4, "#6f9a48"),
+  gourd: () => P("M196 186v-12", "none", `stroke-width="7"`) + C(196, 243, 26, "#d9a24a") + C(196, 204, 16, "#d9a24a") + P("M184 218q12 8 24 0", "none", `stroke="#d13a2a" stroke-width="6"`),
+  fan: () => P("M192 262l-48-60q48-42 92-4z", PAPER) + P("M160 199q16-20 28-6 12-18 32 2l-13 22-31 2z", "#7fb08a", `stroke-width="2"`) + P("M192 262l-30-72M192 262l0-80M192 262l26-75", "none", `stroke="${WOOD}" stroke-width="2"`),
+  book: () => P("M154 214q21-9 40 4 20-13 41-4v42q-21-8-41 4-19-12-40-4z", PAPER) + P("M194 218v42", "none") + P("M162 226q13-4 24 3M162 238q13-4 24 3M203 229q12-7 24-3M203 241q12-7 24-3", "none", `stroke-width="2"`),
+  brush: () => R(186, 154, 9, 114, WOOD) + P("M183 156q-4-24 8-42 11 18 7 42z", BLK) + R(183, 152, 15, 8, GOLD),
+  drum: () => P("M152 208q22 18 43 18t43-18v54q-22-15-43-15t-43 15z", "#d13a2a") + E(154, 235, 9, 29, PAPER) + E(236, 235, 9, 29, PAPER) + P("M160 214l70 40M160 256l70-40", "none", `stroke="${GOLD}" stroke-width="2"`),
+  coins: () => P("M196 176v90", "none", `stroke="#d13a2a" stroke-width="5"`) + coin(196, 252) + coin(196, 226) + coin(196, 200),
+  map: () => R(160, 202, 72, 50, PAPER) + R(152, 196, 11, 62, WOOD) + R(229, 196, 11, 62, WOOD) + P("M172 240q8-26 22-14t26-14", "none", `stroke="#d13a2a" stroke-dasharray="5 6"`) + P("M176 222l7-11 8 11z", "#7fb08a", `stroke-width="2"`),
+  pack: () => R(162, 216, 68, 46, "#c98b4a") + R(170, 186, 52, 30, "#7fb0c4") + R(178, 164, 36, 22, "#e07a94") + P("M196 164v98M162 238h68", "none", `stroke="${PAPER}"`),
+  abacus: () => R(156, 204, 80, 54, WOOD) + R(163, 211, 66, 40, PAPER, 1) + [174, 188, 203, 218].map((x, i) => P(`M${x} 211v40`) + E(x, 220 + i % 2 * 5, 6, 4, "#d13a2a") + E(x, 241, 6, 4, "#d13a2a")).join(""),
+  rice: () => P("M190 268q-6-70-32-96M192 268q0-80 6-112M194 268q6-60 36-88", "none", `stroke="#8a8f2f" stroke-width="4"`) + [[160, 176], [168, 190], [175, 205], [198, 160], [197, 176], [196, 193], [228, 183], [217, 195], [208, 210]].map(([x, y]) => E(x, y, 8, 6, GOLD)).join(""),
+  silk: () => R(156, 238, 78, 24, "#d13a2a", 11) + R(162, 214, 68, 24, "#5d86b8", 11) + R(170, 190, 52, 24, "#f0c14b", 11) + C(168, 250, 5, PAPER) + C(174, 226, 5, PAPER) + C(182, 202, 5, PAPER),
+  mapae: () => P("M196 196v-22M196 252v26", "none", `stroke="#d13a2a" stroke-width="6"`) + C(196, 224, 31, GOLD) + C(196, 224, 23, "#ffdc82") + han("馬", 196, 235, 30),
+  spear: () => R(187, 124, 8, 166, WOOD) + P("M191 76l12 30-12 22-12-22z", "#e3ebee") + P("M180 126q11 9 22 0l4 22q-15 10-30 0z", "#d13a2a"),
+  club: () => P("M182 266l-6-104q15-15 30 0l-6 104z", "#d13a2a") + P("M177 180h28M178 196h26", "none", `stroke="${GOLD}" stroke-width="7"`),
+  tablet: () => P("M181 266V146q10-12 20 0v120z", PAPER) + P("M191 160v50", "none", `stroke="#cbbfa8"`),
+  scale: () => P("M196 176v90M160 190q36-16 72 0", "none", `stroke="${WOOD}" stroke-width="6"`) + P("M160 190l-13 36h26zM232 190l-13 36h20z", "none", `stroke-width="2"`) + P("M145 226h30q-3 15-15 15t-15-15zM216 226h23q-1 15-10 15t-13-15z", GOLD),
+  orb: () => R(188, 238, 14, 30, WOOD) + C(195, 208, 33, "#cfe3f5") + E(195, 208, 33, 11, "none", `stroke="${GOLD}" stroke-width="5"`) + E(195, 208, 11, 33, "none", `stroke="#2f5d8c" stroke-width="4"`) + C(195, 208, 7, "#d13a2a") + P("M222 150l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z", GOLD, `stroke-width="2"`),
+  staff: () => P("M191 288q-7-74 1-130 3-28 21-25 14 5 7 19", "none", `stroke="${INK}" stroke-width="13"`) + P("M191 288q-7-74 1-130 3-28 21-25 14 5 7 19", "none", `stroke="${WOOD}" stroke-width="7"`) + C(209, 194, 10, "#d9a24a") + C(209, 180, 6, "#d9a24a"),
+  key: () => P("M190 206v62M190 246h15M190 260h12", "none", `stroke="${INK}" stroke-width="13"`) + P("M190 206v62M190 246h15M190 260h12", "none", `stroke="${GOLD}" stroke-width="7"`) + C(190, 188, 20, GOLD) + C(190, 188, 9, PAPER),
+  herb: () => P("M196 214q-28-9-26-37 24 3 26 30 2-34 27-37 3 31-27 44z", "#6f9a48") + P("M164 218h64q5 44-32 46-37-2-32-46z", "#a5683a") + R(160, 210, 72, 11, "#7a4a26", 5) + han("藥", 196, 250, 22, PAPER),
+  books: () => R(158, 244, 74, 18, "#2f5d8c") + R(164, 226, 64, 18, "#d13a2a") + R(160, 208, 70, 18, "#6f9a48") + P("M168 253h30M174 235h24M170 217h28", "none", `stroke="${PAPER}" stroke-width="4"`),
+};
+const FACES = {
+  smile: P("M106 164q14 14 28 0"),
+  grin: P("M103 160q17 5 34 0-2 20-17 20t-17-20z", "#9b2a22") + P("M107 163q13 3 26 0", "none", `stroke="#fff" stroke-width="4"`),
+  wink: P("M107 163q15 14 27-1"),
+  calm: P("M110 165q10 8 20 0"),
+  stern: P("M109 166q12 5 23-2"),
+};
+function portrait(c, sex, bare) {
+  const [kind, robe, trim, hat, prop, mood] = pick(CHARS[c][0], sex).split(" "), f = sex === "f", line = (d, col, w) => P(d, "none", `stroke="${col}" stroke-width="${w}"`);
+  const openEye = x => E(x, 139, 5, 6.5, INK, `stroke="none"`) + C(x + 1.8, 136.5, 1.8, "#fff").replace("/>", ` stroke="none"/>`) + (f ? P(x < 120 ? `M${x - 5} 134l-6-4` : `M${x + 5} 134l6-4`) : "");
+  const shut = x => P(`M${x - 8} 141q8-9 16 0`);
+  const eyes = (mood === "calm" ? shut(102) : openEye(102)) + (mood === "calm" || mood === "wink" ? shut(138) : openEye(138));
+  const brow = mood === "stern" ? "M91 121l19 5M149 121l-19 5" : "M91 124q10-7 19-2M130 122q9-5 19 2";
+  const dress = {
+    j: line("M143 198l-32 54", INK, 20) + line("M143 198l-32 54", trim, 15) + line("M97 198l40 72", INK, 20) + line("M97 198l40 72", trim, 15) + line("M139 195l-21 36M101 195l25 45", "#fff", 7) + P("M131 262l-14 28h17l7-26zM138 262l12 28h16l-18-32z", trim),
+    k: line("M92 201q28 34 56 0", INK, 15) + line("M92 201q28 34 56 0", trim, 10) + line("M99 197q21 22 42 0", "#fff", 6) + C(120, 264, 27, GOLD) + C(120, 264, 21, "#ffdc82") + han(f ? "鳳" : "龍", 120, 275, 30, "#a3230f") + C(46, 250, 15, GOLD) + C(46, 250, 9, "#ffdc82"),
+    o: line("M92 201q28 34 56 0", INK, 15) + line("M92 201q28 34 56 0", trim, 10) + line("M99 197q21 22 42 0", "#fff", 6) + R(86, 236, 68, 60, GOLD) + R(92, 242, 56, 54, "#2f5d8c", 1) + P("M100 268q14-20 26-4 8-12 16-14-3 26-24 28-12 0-18-10z", "#fff", `stroke-width="2"`) + C(141, 249, 3.5, "#d13a2a"),
+    a: line("M94 202q26 26 52 0", INK, 19) + line("M94 202q26 26 52 0", "#d13a2a", 14) + [236, 254, 272].map((y, j) => [76, 94, 112, 130, 148].map(x => P(`M${x + j % 2 * 4} ${y}h16v9q-8 8-16 0z`, trim, `stroke-width="2"`)).join("")).join("") + P("M30 262q4-40 42-50l6 24q-26 6-30 30zM210 262q-4-40-42-50l-6 24q26 6 30 30z", trim),
+  }[kind];
+  return `<svg viewBox="0 0 240 290" class="${bare ? "bare" : "art"}" aria-hidden="true"><g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    ${bare ? "" : `<g stroke="none">${R(0, 0, 240, 290, "#d9ecea", 0)}${C(52, 52, 24, "#e8604a")}${P("M0 290V210q24-60 48-16 26-74 60-6 30-66 58 2 34-56 74 12v88z", "#a9d0bd")}${P("M0 290v-34q30-24 60 0t60 0 60 0 60 0v34z", "#8fbfd0")}</g>`}
+    ${f ? E(76, 178, 21, 16, HAIR) + line("M96 188l-48-19", INK, 8) + line("M96 188l-48-19", GOLD, 4) + C(47, 168, 6, "#d13a2a") : ""}
+    ${P("M22 296C24 238 62 209 96 202H144C178 209 216 238 218 296Z", robe)}${P("M58 296q-1-34 10-52", "none")}
+    ${P("M104 170h32v32q-16 14-32 0z", "#efc3a0")}${dress}
+    ${C(75, 144, 9, SKIN)}${C(165, 144, 9, SKIN)}${P("M76 128c0-66 88-66 88 0 0 42-18 64-44 64s-44-22-44-64z", SKIN)}
+    ${f ? P("M71 146c-10-92 108-92 98 0-3-28-21-40-49-50-28 10-46 22-49 50z", HAIR) + C(75, 156, 3, GOLD) + C(165, 156, 3, GOLD) : (hat === "band" ? P("M108 74q-6-28 12-30 18 2 12 30z", HAIR) : "") + P("M73 130c-5-66 99-66 94 0-7-20-17-28-47-28s-40 8-47 28z", HAIR)}
+    <g stroke="none" fill-opacity=".55">${E(90, 157, 9, 6, "#f08a7a")}${E(150, 157, 9, 6, "#f08a7a")}</g>
+    ${P(brow, "none", `stroke-width="${f ? 3 : 5}"`)}<g class="eyes">${eyes}</g>${P("M119 146q-5 9 2 10", "none", `stroke="#c58a68"`)}${f && mood !== "grin" ? FACES[mood].replace("/>", ` style="stroke:#b8321f"/>`) : FACES[mood]}
+    ${HATS[hat]()}${PROPS[prop]()}
+    ${P("M156 296q3-34 22-40l32 6q9 18 8 34z", robe)}${line("M178 257l31 6", "#fff", 7)}${P("M180 252q-2-13 11-14 15 0 14 15-2 7-12 6-11 0-13-7z", SKIN)}
+  </g></svg>`;
+}
+
+// ───── 사주 계산 ─────
+const DAY = 864e5;
+const stemOf = t => (Math.floor(t / DAY) + 719167) % 10;            // 일간 0갑~9계
+const godOf = (me, yr) => ((yr >> 1) - (me >> 1) + 5) % 5 * 2 + (me % 2 !== yr % 2 ? 1 : 0);
+function toSolar(y, m, d, cal) {                                    // UTC 시각, 없는 날짜면 null
+  if (![y, m, d].every(Number.isInteger) || y < 1900 || y > 2026 || m < 1 || m > 12 || d < 1) return null;
+  if (cal === "solar") {
+    const t = Date.UTC(y, m - 1, d);
+    return new Date(t).getUTCDate() === d ? t : null;
+  }
+  const f = new Intl.DateTimeFormat("en-u-ca-dangi", {year: "numeric", month: "numeric", day: "numeric", timeZone: "UTC"});
+  if (f.resolvedOptions().calendar !== "dangi") return null;
+  for (let t = Date.UTC(y, 0, 15), i = 0; i < 400; i++, t += DAY) {
+    const p = Object.fromEntries(f.formatToParts(t).map(x => [x.type, x.value]));
+    if (+p.relatedYear === y && p.month === m + (cal === "leap" ? "bis" : "") && +p.day === d) return t;
+  }
+  return null;
+}
+function assign(stem, players) {                                    // 아직 안 쓴 캐릭터부터 배정
+  const used = players.flatMap(p => p.cards.map(c => c.c));
+  const count = c => used.filter(x => x === c).length;
+  return [2, 3].map(yr => {                                         // 2026 병, 2027 정
+    const g = godOf(stem, yr), start = Math.floor(Math.random() * 3);
+    const c = [0, 1, 2].map(i => g * 3 + (start + i) % 3).sort((a, b) => count(a) - count(b))[0];
+    return {c};
+  });
+}
+function selfTest() {                                               // 브라우저 콘솔에서 selfTest()
+  const ok = (c, m) => { if (!c) throw Error(m); };
+  const iso = (...a) => { const t = toSolar(...a); return t === null ? null : new Date(t).toISOString().slice(0, 10); };
+  ok(stemOf(Date.UTC(2000, 0, 1)) === 4 && stemOf(Date.UTC(1950, 0, 1)) >= 0, "일간");
+  ok(godOf(0, 2) === 2 && godOf(7, 2) === 7 && godOf(9, 3) === 4, "십성");
+  ok(iso(2000, 1, 1, "lunar") === "2000-02-05", "음력 2000 " + iso(2000, 1, 1, "lunar"));
+  ok(iso(1961, 1, 1, "lunar") === "1961-02-15", "음력 1961 " + iso(1961, 1, 1, "lunar"));
+  ok(iso(1987, 8, 15, "lunar") === "1987-10-07", "추석 1987 " + iso(1987, 8, 15, "lunar"));
+  ok(iso(2020, 4, 1, "leap") === "2020-05-23", "윤달 " + iso(2020, 4, 1, "leap"));
+  ok(iso(2001, 2, 30, "solar") === null, "없는 날짜");
+  for (let s = 0; s < 10; s++) {
+    const ps = [];
+    for (let i = 0; i < 3; i++) ps.push({cards: assign(s, ps)});
+    ok(new Set(ps.flatMap(p => p.cards.map(c => c.c))).size === 6, "캐릭터 중복");
+  }
+  ok(QUIZ.length === 10 && QUIZ.every(q => ROUNDS[q[0]] && q[1] && q[2]), "퀴즈");
+  ok(CHARS.length === 30 && CHARS.every(c => c.length === 6), "캐릭터 수");
+  return "ok";
+}
+
+// ───── 공통 ─────
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+const newId = () => [...crypto.getRandomValues(new Uint8Array(6))].map(b => b.toString(16).padStart(2, "0")).join("");
+const guestRoom = /^#[0-9a-f]{12}$/.test(location.hash) ? location.hash.slice(1) : null;
+const isHost = !guestRoom;
+const say = t => { $("msg").textContent = t; };
+const person = id => S.players.find(p => p.id === id);
+let S = null, rolling = null;
+
+const slab = (cls, inner) => `<div class="scene"><div class="slab ${cls}">${[1, 2, 3, 4, 5, 6].map(i => `<i style="transform:translateZ(${-4 * i}px)"></i>`).join("")}${inner}</div></div>`;
+function cardView(p, y) {
+  const {c} = p.cards[y], [, , skill, deed, weak, mission] = CHARS[c], name = nameOf(c, p.sex), g = GODS[Math.floor(c / 3)];
+  const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
+  const line = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
+  let head = `<p class="who">${esc(p.name)}의 2026년</p>`, rows, gauges = "";
+  if (y === 0) rows = line("올해", g[0]) + line("특기", skill) + line("업적", deed) + line("숨은 약점", weak);
+  else {
+    const old = p.cards[0], i = S.players.indexOf(p), helper = S.players[(i + 1) % S.players.length];
+    head = `<p class="who">${esc(p.name)}의 2027년<br>${nameOf(old.c, p.sex)} →</p>`;
+    gauges = `<div class="gauges"><span>재물 <b>${stars(g[2])}</b></span><span>인연 <b>${stars(g[3])}</b></span><span>활력 <b>${stars(g[4])}</b></span></div>`;
+    rows = line("총운", g[1]) + (helper !== p ? line("내년의 귀인", `이 자리의 <b>${esc(helper.name)}</b>`) : "") + line("행운 미션", mission);
+  }
+  return slab("land", `<article class="card"><div class="face">${portrait(c, p.sex)}</div><div>${head}<h2>${name}</h2>${gauges}<dl>${rows}</dl></div></article>`);
+}
+function quizView() {                                              // 정답은 공개한 뒤에만 화면에 넣는다
+  const q = S.q, [round, ask, answer, hint] = QUIZ[q], open = S.open.includes(q), same = QUIZ.filter(x => x[0] === round);
+  const text = round === 1 ? `${ask} <span class="gold">${open ? answer : "○○"}</span>` : ask;
+  return `<p class="gold">${round + 1}라운드 · ${ROUNDS[round]} (${same.indexOf(QUIZ[q]) + 1}/${same.length})</p>
+    <div class="ask ${["emoji", "word", ""][round]}"><h1>${text}</h1>${hint && S.hint.includes(q) && !open ? `<p>힌트: ${hint}</p>` : ""}${open && round !== 1 ? `<p class="answer">${answer}</p>` : ""}</div>`;
+}
+function ranking() {
+  const score = p => Object.values(S.hits).filter(h => h.includes(p.id)).length;
+  const list = S.players.map(p => [p, score(p)]).sort((a, b) => b[1] - a[1]);
+  return `<ol class="rank">${list.map(([p, n]) => `<li><span class="gold">${1 + list.filter(x => x[1] > n).length}등</span><span>${esc(p.name)}</span><span>${n}점</span></li>`).join("")}</ol>`;
+}
+const parade = () => `<div class="parade">${[[21, "m"], [10, "f"], [19, "m"], [27, "f"], [14, "m"]].map(a => portrait(...a, true)).join("")}</div>`;
+function group() {
+  return `<div class="tags one">${S.players.map(p => { return `<div class="tag">${portrait(p.cards[1].c, p.sex)}<b>${esc(p.name)}</b><span>${nameOf(p.cards[1].c, p.sex)}</span></div>`; }).join("")}</div>`;
+}
+
+// ───── 메인 화면 (아이패드) ─────
+const fresh = () => ({players: [], stage: "lobby", act1: [], act3: [], q: 0, open: [], hint: [], hits: {}});
+const conns = new Set();
+let room;
+
+function hostView() {
+  const st = S.stage;
+  if (st === "lobby") {
+    const link = location.href.split("#")[0] + "#" + room, qr = qrcode(0, "M");
+    qr.addData(link); qr.make();
+    return `<div class="lobby"><div class="stack"><div class="qr">${qr.createSvgTag({scalable: true, margin: 2})}</div><button data-do="share">링크 보내기</button><button data-do="reset">${resetArmed ? "정말 모두 지우고 처음부터" : "처음부터 다시"}</button></div>
+      <div class="stack"><h1>우리 가문 망년회</h1><p class="mute">폰 카메라로 QR을 찍어 주세요. 지금 ${S.players.length}명 입장</p>
+      <div class="tags">${S.players.map(p => `<div class="tag"><b>${esc(p.name)}</b><span>입장 완료</span><button class="x" data-do="remove" data-v="${p.id}" aria-label="${esc(p.name)} 내보내기">×</button></div>`).join("")}</div>${parade()}</div></div>`;
+  }
+  if (st in YEARS) {
+    const y = YEARS[st], done = S[st], cur = person(done.at(-1));
+    const tags = `<div class="tags one">${S.players.map(p => { const on = done.includes(p.id) && !(rolling === p.id); return `<button class="tag ${on ? "" : "off"} ${p === cur ? "on" : ""}" data-do="reveal" data-v="${p.id}"><b>${esc(p.name)}</b><span>${on ? nameOf(p.cards[y].c, p.sex) : "눌러서 공개"}</span></button>`; }).join("")}</div>`;
+    const title = y ? "2027 정미년, 나는 누가 될까" : "2026 병오년, 나는 누구였나";
+    return `<div class="stack"><h2>${title}</h2>${rolling ? slab("spin", `<div class="card wait"><p class="roll" id="roll">두구두구</p></div>`) : cur ? cardView(cur, y) : `<p class="mute">이름을 누르거나, 각자 폰에서 공개 버튼을 누르세요.</p>`}${tags}</div>`;
+  }
+  if (st === "quiz") {
+    const q = S.q, open = S.open.includes(q), hits = S.hits[q] || [];
+    return `<div class="stack">${quizView()}
+      <div class="row">${QUIZ[q][3] && !open && !S.hint.includes(q) ? `<button data-do="hint">힌트</button>` : ""}${open ? "" : `<button class="main" data-do="open">정답 공개</button>`}</div>
+      <p class="mute">${QUIZ[q][0] === 1 ? "말이 되면 다른 답도 정답이에요. " : ""}먼저 맞힌 사람 이름을 누르면 1점이에요.</p>
+      <div class="row">${S.players.map(p => `<button class="chip ${hits.includes(p.id) ? "hit" : ""}" data-do="hit" data-v="${p.id}">${esc(p.name)}</button>`).join("")}</div>
+      <div class="row">${q ? `<button data-do="q" data-v="${q - 1}">이전 문제</button>` : ""}${q < QUIZ.length - 1 ? `<button data-do="q" data-v="${q + 1}">다음 문제</button>` : `<button data-do="stage" data-v="rank">시상하기</button>`}</div></div>`;
+  }
+  if (st === "rank") return `<div class="stack"><h1>선물 고르는 순서</h1><p class="mute">동점은 가위바위보로 정해요.</p>${ranking()}</div>`;
+  return `<div class="stack"><h1 class="cheer">새해 복 많이 받으세요!</h1>${group()}</div>`;
+}
+let resetArmed = false, rollTimer;
+function commit() {
+  store.set("party", {room, S, quiz: JSON.stringify(QUIZ)});
+  conns.forEach(c => c.open && c.send(S));
+  render();
+}
+function reveal(id) {
+  const list = S[S.stage];
+  const first = !list.includes(id);
+  S[S.stage] = [...list.filter(x => x !== id), id];
+  clearInterval(rollTimer); rolling = null;
+  if (first) {
+    rolling = id;
+    let n = 0;
+    rollTimer = setInterval(() => {
+      if ($("roll")) $("roll").textContent = nameOf(Math.floor(Math.random() * 30), "m");
+      if (++n > 18) { clearInterval(rollTimer); rolling = null; render(); }
+    }, 110);
+  }
+  commit();
+}
+function addPlayer(m) {
+  const name = String(m.name ?? "").trim().slice(0, 10);
+  if (!/^[0-9a-f]{12}$/.test(m.id) || !name || !Number.isInteger(m.stem) || m.stem < 0 || m.stem > 9) return;
+  if (person(m.id) || S.players.length >= 20) return;
+  S.players.push({id: m.id, name, sex: m.sex === "f" ? "f" : "m", cards: assign(m.stem, S.players)});
+  commit();
+}
+function fromGuest(m) {                                             // 폰에서 온 값은 모두 확인하고 쓴다
+  if (!m || typeof m !== "object") return;
+  if (m.t === "join") return addPlayer(m);
+  if (!person(m.id)) return;
+  if (m.t === "reveal" && S.stage in YEARS && !S[S.stage].includes(m.id)) reveal(m.id);
+}
+const HOST = {
+  stage(v) { S.stage = v; shownStage = null; if (v !== "lobby") say(""); clearInterval(rollTimer); rolling = null; },
+  q(v) { S.q = +v; },
+  open() { S.open = [...S.open, S.q]; },
+  hint() { S.hint = [...S.hint, S.q]; },
+  hit(v) { const h = S.hits[S.q] || []; S.hits[S.q] = h.includes(v) ? h.filter(x => x !== v) : [...h, v]; },
+  remove(v) {
+    S.players = S.players.filter(p => p.id !== v);
+    for (const k of ["act1", "act3"]) S[k] = S[k].filter(x => x !== v);
+  },
+  reset() { if (resetArmed) S = fresh(); resetArmed = !resetArmed; },
+};
+function startHost() {
+  const saved = store.get("party");
+  room = saved?.room || newId();
+  S = saved?.S?.open ? saved.S : {...fresh(), players: saved?.S?.players || []};
+  if (saved?.quiz !== JSON.stringify(QUIZ)) Object.assign(S, {q: 0, open: [], hint: [], hits: {}});  // 문제가 바뀌면 옛 진행 기록은 버린다
+  let peer;
+  const connect = () => {
+    if (!window.Peer) return say("가족 폰을 연결할 수 없어요. 인터넷 연결을 확인하고 새로고침해 주세요.");
+    peer = new Peer("fam-" + room);
+    peer.on("open", () => say("가족 폰을 연결할 수 있어요."));
+    peer.on("connection", c => {
+      c.on("open", () => { conns.add(c); c.send(S); });
+      c.on("data", fromGuest);
+      c.on("close", () => conns.delete(c));
+      c.on("error", () => conns.delete(c));
+    });
+    peer.on("disconnected", () => setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 2000));
+    peer.on("error", e => {
+      if (["unavailable-id", "network", "server-error", "socket-error"].includes(e.type)) {
+        say("폰 연결을 다시 시도하고 있어요.");
+        if (e.type === "unavailable-id") { peer.destroy(); setTimeout(connect, 4000); }
+      }
+    });
+  };
+  connect();
+  store.set("party", {room, S, quiz: JSON.stringify(QUIZ)});
+}
+
+// ───── 가족 폰 ─────
+let me, conn, seen = {act1: true, act3: true};
+const send = m => conn?.open ? conn.send(m) : say("연결 중이에요. 잠시 후 다시 눌러 주세요.");
+function guestView() {
+  if (!S) return `<h2>메인 화면에 연결하고 있어요</h2><p class="mute">집 와이파이에 연결되어 있는지 확인해 주세요.</p>`;
+  const p = person(me.id), st = S.stage;
+  if (!p) return `<h1>우리 가문 망년회</h1>${parade()}`;
+  if (st === "lobby") return `<div class="stack"><h1>${esc(p.name)}, 어서 오세요</h1><p>모두 모이면 시작할게요. 이 화면을 켜 두세요.</p>${parade()}</div>`;
+  if (st in YEARS) {
+    const y = YEARS[st];
+    if (!S[st].includes(p.id)) return `<div class="stack"><h2>${y ? "2027년, 나는 누가 될까" : "2026년, 나는 누구였나"}</h2><p>차례가 되면 눌러 주세요. 메인 화면에 크게 나와요.</p><button class="main" data-do="gReveal">내 캐릭터 공개하기</button></div>`;
+    return seen[st] ? cardView(p, y) : `<h1>메인 화면을 보세요!</h1>`;
+  }
+  if (st === "quiz") return `<div class="stack">${quizView()}<p>${(S.hits[S.q] || []).includes(p.id) ? "정답이에요! 1점 획득" : S.open.includes(S.q) ? "다음 문제를 기다려 주세요." : "답을 알면 먼저 크게 외치세요!"}</p></div>`;
+  if (st === "rank") return `<div class="stack"><h1>선물 고르는 순서</h1>${ranking()}</div>`;
+  return `<div class="stack"><h1 class="cheer">새해 복 많이 받으세요!</h1>${cardView(p, 1)}</div>`;
+}
+const GUEST = {
+  gReveal() { send({t: "reveal", id: me.id}); },
+};
+function startGuest() {
+  me = store.get("me-" + guestRoom) || {id: newId()};
+  store.set("me-" + guestRoom, me);
+  if (!window.Peer) return say("인터넷 연결을 확인하고 새로고침해 주세요.");
+  let peer, last = 0;
+  const connect = () => {
+    last = Date.now(); peer?.destroy(); conn = null;
+    const mine = peer = new Peer();
+    mine.on("open", () => {
+      const c = conn = mine.connect("fam-" + guestRoom, {reliable: true});
+      c.on("open", () => { say(""); if (me.stem !== undefined) c.send({t: "join", ...me}); });
+      c.on("data", s => {
+        if (S) for (const k in YEARS) if (s[k].includes(me.id) && !S[k].includes(me.id)) {
+          seen[k] = false; setTimeout(() => { seen[k] = true; render(); }, 2600);
+        }
+        S = s; render();
+      });
+    });
+    mine.on("error", () => {});
+  };
+  connect();
+  setInterval(() => {                                               // 끊기면 다시 붙는다
+    if (!conn?.open && Date.now() - last > 9000) { say("다시 연결하고 있어요."); connect(); }
+  }, 1500);
+}
+
+// ───── 폭죽: 단체 화면에 들어올 때 6초쯤 터진다 ─────
+function fireworks() {
+  $("sky")?.remove();
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const cv = document.createElement("canvas"), g = cv.getContext("2d");
+  cv.id = "sky"; cv.width = innerWidth; cv.height = innerHeight;
+  document.body.append(cv);
+  const colors = ["#d8321f", "#f0a81c", "#1f8f78", "#e0528a", "#2f62b8", "#8a4fc0"], unit = Math.min(cv.width, 900) / 900;
+  let bits = [], born = 0, t0, last;
+  const burst = () => {
+    const x = cv.width * (.1 + Math.random() * .8), y = cv.height * (.12 + Math.random() * .45), n = 70;
+    const a = colors[Math.floor(Math.random() * 6)], b = colors[Math.floor(Math.random() * 6)];
+    for (let i = 0; i < n; i++) {
+      const dir = i / n * Math.PI * 2, v = (i % 2 ? 330 : 200) * (.85 + Math.random() * .3) * (.5 + unit / 2);
+      bits.push({x, y, vx: Math.cos(dir) * v, vy: Math.sin(dir) * v, life: 1, c: i % 2 ? a : b});
+    }
+  };
+  const frame = t => {
+    if (!cv.isConnected) return;
+    t0 ??= t; const dt = Math.min((t - (last ?? t)) / 1000, .05); last = t;
+    if (born < 16 && t - t0 > born * 330) { burst(); born++; }
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.lineCap = "round"; g.lineWidth = 3 + 3 * unit;
+    for (const p of bits) {
+      p.vx *= 1 - 1.6 * dt; p.vy = p.vy * (1 - 1.6 * dt) + 150 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt / 1.7;
+      g.globalAlpha = Math.max(p.life, 0); g.strokeStyle = p.c;
+      g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * .06, p.y - p.vy * .06); g.stroke();
+    }
+    bits = bits.filter(p => p.life > 0);
+    born < 16 || bits.length ? requestAnimationFrame(frame) : cv.remove();
+  };
+  requestAnimationFrame(frame);
+}
+
+// ───── 화면과 입력 ─────
+let shownStage;
+let lastHtml = "";
+function render() {
+  const html = isHost ? hostView() : guestView();
+  if (html !== lastHtml) $("app").innerHTML = lastHtml = html;
+  if (S && S.stage !== shownStage) {
+    shownStage = S.stage;
+    shownStage === "final" ? fireworks() : $("sky")?.remove();
+  }
+  $("form").hidden = isHost || !S || !!person(me.id);
+  $("nav").hidden = !isHost;
+  if (isHost) $("nav").innerHTML = STAGES.map(([k, t]) => `<button data-do="stage" data-v="${k}" class="${S.stage === k ? "on" : ""}">${t}</button>`).join("");
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-do]");
+  if (!b) return;
+  const {do: act, v} = b.dataset;
+  if (GUEST[act]) return GUEST[act](v);
+  if (!isHost) return;
+  if (act !== "reset") resetArmed = false;
+  if (act === "reveal") return reveal(v);
+  if (act === "share") {
+    const url = location.href.split("#")[0] + "#" + room;
+    try { navigator.share ? await navigator.share({title: "우리 가문 망년회", url}) : (await navigator.clipboard.writeText(url), say("링크를 복사했어요.")); } catch {}
+    return;
+  }
+  HOST[act](v);
+  commit();
+  if (act === "stage" || act === "q") scrollTo(0, 0);
+});
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const cal = document.querySelector("[name=cal]:checked").value;
+  const t = toSolar(+$("y").value, +$("m").value, +$("d").value, cal);
+  const name = $("name").value.trim();
+  if (!name || t === null || t > Date.now()) return say("이름과 생일을 확인해 주세요. 태어난 해는 네 자리로 넣어 주세요.");
+  const who = {name, sex: document.querySelector("[name=sex]:checked")?.value, stem: stemOf(t)};                              // 생일은 보내지도 저장하지도 않는다
+  me = {...me, ...who};
+  store.set("me-" + guestRoom, me);
+  if (conn?.open) say("");
+  send({t: "join", ...me});
+  e.target.reset();
+});
+async function keepAwake() { try { await navigator.wakeLock?.request("screen"); } catch {} }
+document.addEventListener("click", keepAwake, {once: true});
+document.addEventListener("visibilitychange", () => { if (!document.hidden) keepAwake(); });
+addEventListener("hashchange", () => location.reload());
+
+isHost ? startHost() : startGuest();
+render();
+</script>
+</body>
+</html>

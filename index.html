@@ -401,7 +401,7 @@ function hostView() {
       <div class="row">${S.players.map(p => `<button class="chip ${hits.includes(p.id) ? "hit" : ""}" data-do="hit" data-v="${p.id}">${esc(p.name)}</button>`).join("")}</div>
       <div class="row">${q ? `<button data-do="q" data-v="${q - 1}">이전 문제</button>` : ""}${q < QUIZ.length - 1 ? `<button data-do="q" data-v="${q + 1}">다음 문제</button>` : `<button data-do="stage" data-v="rank">시상하기</button>`}</div></div>`;
   }
-  if (st === "rank") return `<div class="stack"><h1>선물 고르는 순서</h1><p class="mute">동점은 가위바위보로 정해요.</p>${ranking()}</div>`;
+  if (st === "rank") return `<div class="stack"><h1 class="cheer">모두에게 로또 5천원!</h1>${ranking()}</div>`;
   return `<div class="stack"><h1 class="cheer">새해 복 많이 받으세요!</h1>${group()}</div>`;
 }
 let resetArmed = false, rollTimer;
@@ -492,7 +492,7 @@ function guestView() {
     return seen[st] ? cardView(p, y) : `<h1>메인 화면을 보세요!</h1>`;
   }
   if (st === "quiz") return `<div class="stack">${quizView()}<p>${(S.hits[S.q] || []).includes(p.id) ? "정답이에요! 1점 획득" : S.open.includes(S.q) ? "다음 문제를 기다려 주세요." : "답을 알면 먼저 크게 외치세요!"}</p></div>`;
-  if (st === "rank") return `<div class="stack"><h1>선물 고르는 순서</h1>${ranking()}</div>`;
+  if (st === "rank") return `<div class="stack"><h1 class="cheer">모두에게 로또 5천원!</h1>${ranking()}</div>`;
   return `<div class="stack"><h1 class="cheer">새해 복 많이 받으세요!</h1>${cardView(p, 1)}</div>`;
 }
 const GUEST = {

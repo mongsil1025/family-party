@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>우리 가문 망년회</title>
+<title>우리 가문 설날 잔치</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@500;700&display=swap">
 <style>
 /* 맑은 날의 궁궐. 옥빛 하늘과 일월오봉도 앞에 밝은 나무 호패와 초상화가 선다 */
@@ -391,7 +391,7 @@ function hostView() {
     const link = location.href.split("#")[0] + "#" + room, qr = qrcode(0, "M");
     qr.addData(link); qr.make();
     return `<div class="lobby"><div class="stack"><div class="qr">${qr.createSvgTag({scalable: true, margin: 2})}</div><button data-do="share">링크 보내기</button><button data-do="reset">${resetArmed ? "정말 모두 지우고 처음부터" : "처음부터 다시"}</button></div>
-      <div class="stack"><h1>우리 가문 망년회</h1><p class="mute">폰 카메라로 QR을 찍어 주세요. 지금 ${S.players.length}명 입장</p>
+      <div class="stack"><h1>우리 가문 설날 잔치</h1><p class="mute">폰 카메라로 QR을 찍어 주세요. 지금 ${S.players.length}명 입장</p>
       <div class="tags">${S.players.map(p => `<div class="tag"><b>${esc(p.name)}</b><span>입장 완료</span><button class="x" data-do="remove" data-v="${p.id}" aria-label="${esc(p.name)} 내보내기">×</button></div>`).join("")}</div>${parade()}</div></div>`;
   }
   if (st in YEARS) {
@@ -499,7 +499,7 @@ const send = m => conn?.open ? conn.send(m) : say("연결 중이에요. 잠시 �
 function guestView() {
   if (!S) return `<h2>메인 화면에 연결하고 있어요</h2><p class="mute">집 와이파이에 연결되어 있는지 확인해 주세요.</p>`;
   const p = person(me.id), st = S.stage;
-  if (!p) return `<h1>우리 가문 망년회</h1>${parade()}`;
+  if (!p) return `<h1>우리 가문 설날 잔치</h1>${parade()}`;
   if (st === "lobby") return `<div class="stack"><h1>${esc(p.name)}, 어서 오세요</h1><p>모두 모이면 시작할게요. 이 화면을 켜 두세요.</p>${parade()}</div>`;
   if (st in YEARS) {
     const y = YEARS[st];
@@ -680,7 +680,7 @@ document.addEventListener("click", async e => {
   if (act === "reveal") return reveal(v);
   if (act === "share") {
     const url = location.href.split("#")[0] + "#" + room;
-    try { navigator.share ? await navigator.share({title: "우리 가문 망년회", url}) : (await navigator.clipboard.writeText(url), say("링크를 복사했어요.")); } catch {}
+    try { navigator.share ? await navigator.share({title: "우리 가문 설날 잔치", url}) : (await navigator.clipboard.writeText(url), say("링크를 복사했어요.")); } catch {}
     return;
   }
   HOST[act](v);
